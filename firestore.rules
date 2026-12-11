@@ -1,0 +1,244 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'arsaindonesianawasena@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalNumber(data, key) {
+      return !(key in data) || (data[key] is number);
+    }
+
+    function isOptionalBool(data, key) {
+      return !(key in data) || (data[key] is bool);
+    }
+
+    function isValidClientRecord(data) {
+      return data.keys().hasAll([
+          'ownerId', 'no_rm', 'nama_klien', 'kategori_tat', 'jenis_perawatan', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'no_2', 'no_rm', 'kategori_tat', 'nomor_rekom', 'jenis_perawatan', 'tgl_masuk', 'bulan',
+          'asal_kedatangan', 'sumber_biaya', 'nama_klien', 'pj_penjemputan', 'pj_penjemputan_2',
+          'nama_konselor', 'asst_konselor', 'koneksi_pj', 'tgl_pulang', 'lama_hari',
+          'ket_foto_tindakan', 'foto_tindakan', 'nik', 'nama_ibu', 'nama_ayah',
+          'tempat_lahir', 'tgl_lahir', 'umur', 'gol_darah', 'jenis_kelamin',
+          'agama', 'suku', 'status_menikah', 'pendidikan', 'pekerjaan',
+          'kontak_keluarga', 'keluarga_dihubungi', 'no_hp', 'alamat_lengkap',
+          'desa_kelurahan', 'kecamatan', 'kabupaten_kota', 'provinsi',
+          'usia_pertama_zat', 'riwayat_penyakit', 'zat_shabu', 'zat_ekstasi',
+          'zat_ganja', 'zat_heroin', 'zat_kokain', 'zat_lain', 'ket_zat_lain',
+          'riwayat_rawat_inap', 'tempat_rehab_inap', 'riwayat_rawat_jalan',
+          'tempat_rehab_jalan', 'status_pendaftaran', 'riwayat_lama_perawatan',
+          'riwayat_tempat_perawatan', 'keterangan_perawatan', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        isOptionalString(data, 'no_2', 64) &&
+        data.no_rm is string && data.no_rm.size() >= 1 && data.no_rm.size() <= 64 &&
+        data.nama_klien is string && data.nama_klien.size() >= 1 && data.nama_klien.size() <= 200 &&
+        data.kategori_tat in ['Non TAT', 'TAT', 'TAT Medis'] &&
+        isOptionalString(data, 'nomor_rekom', 120) &&
+        data.jenis_perawatan in ['Rawat Inap', 'Rawat Jalan'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isOptionalString(data, 'tgl_masuk', 32) &&
+        isOptionalString(data, 'bulan', 32) &&
+        isOptionalString(data, 'asal_kedatangan', 120) &&
+        isOptionalString(data, 'sumber_biaya', 120) &&
+        isOptionalString(data, 'pj_penjemputan', 120) &&
+        isOptionalString(data, 'pj_penjemputan_2', 120) &&
+        isOptionalString(data, 'nama_konselor', 120) &&
+        isOptionalString(data, 'asst_konselor', 120) &&
+        (!('koneksi_pj' in data) || data.koneksi_pj in ['Belum', 'Terhubung', 'Terkendala']) &&
+        isOptionalString(data, 'tgl_pulang', 32) &&
+        isOptionalNumber(data, 'lama_hari') &&
+        isOptionalString(data, 'ket_foto_tindakan', 500) &&
+        (!('foto_tindakan' in data) || (
+          data.foto_tindakan is list &&
+          data.foto_tindakan.size() <= 20 &&
+          (data.foto_tindakan.size() == 0 || data.foto_tindakan[0] is map)
+        )) &&
+        isOptionalString(data, 'nik', 32) &&
+        isOptionalString(data, 'nama_ibu', 200) &&
+        isOptionalString(data, 'nama_ayah', 200) &&
+        isOptionalString(data, 'tempat_lahir', 120) &&
+        isOptionalString(data, 'tgl_lahir', 32) &&
+        isOptionalNumber(data, 'umur') &&
+        isOptionalString(data, 'gol_darah', 16) &&
+        isOptionalString(data, 'jenis_kelamin', 32) &&
+        isOptionalString(data, 'agama', 40) &&
+        isOptionalString(data, 'suku', 64) &&
+        isOptionalString(data, 'status_menikah', 40) &&
+        isOptionalString(data, 'pendidikan', 64) &&
+        isOptionalString(data, 'pekerjaan', 120) &&
+        (!('kontak_keluarga' in data) || (
+          data.kontak_keluarga is list &&
+          data.kontak_keluarga.size() <= 10 &&
+          (data.kontak_keluarga.size() == 0 || data.kontak_keluarga[0] is map)
+        )) &&
+        isOptionalString(data, 'keluarga_dihubungi', 400) &&
+        isOptionalString(data, 'no_hp', 200) &&
+        isOptionalString(data, 'alamat_lengkap', 500) &&
+        isOptionalString(data, 'desa_kelurahan', 120) &&
+        isOptionalString(data, 'kecamatan', 120) &&
+        isOptionalString(data, 'kabupaten_kota', 120) &&
+        isOptionalString(data, 'provinsi', 120) &&
+        isOptionalNumber(data, 'usia_pertama_zat') &&
+        isOptionalString(data, 'riwayat_penyakit', 500) &&
+        isOptionalBool(data, 'zat_shabu') &&
+        isOptionalBool(data, 'zat_ekstasi') &&
+        isOptionalBool(data, 'zat_ganja') &&
+        isOptionalBool(data, 'zat_heroin') &&
+        isOptionalBool(data, 'zat_kokain') &&
+        isOptionalBool(data, 'zat_lain') &&
+        isOptionalString(data, 'ket_zat_lain', 300) &&
+        isOptionalString(data, 'riwayat_rawat_inap', 64) &&
+        isOptionalString(data, 'tempat_rehab_inap', 200) &&
+        isOptionalString(data, 'riwayat_rawat_jalan', 64) &&
+        isOptionalString(data, 'tempat_rehab_jalan', 200) &&
+        (!('status_pendaftaran' in data) || data.status_pendaftaran in ['BARU', 'RAWAT ULANG']) &&
+        isOptionalString(data, 'riwayat_lama_perawatan', 120) &&
+        isOptionalString(data, 'riwayat_tempat_perawatan', 200) &&
+        isOptionalString(data, 'keterangan_perawatan', 2000);
+    }
+
+    function isValidStaffMember(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'roles', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'name', 'roles', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.roles is map &&
+        data.roles.keys().hasAll(['konselor', 'pj', 'asst']) &&
+        data.roles.keys().hasOnly(['konselor', 'pj', 'asst']) &&
+        data.roles.konselor is bool &&
+        data.roles.pj is bool &&
+        data.roles.asst is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceSettings(data) {
+      return data.keys().hasAll(['ownerId', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'ownerId', 'sheetUrl', 'sheetTab', 'webhookUrl', 'driveFolderUrl', 'lastSyncAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        isOptionalString(data, 'sheetUrl', 500) &&
+        isOptionalString(data, 'sheetTab', 120) &&
+        isOptionalString(data, 'webhookUrl', 500) &&
+        isOptionalString(data, 'driveFolderUrl', 500) &&
+        isOptionalString(data, 'lastSyncAt', 64) &&
+        data.updatedAt is timestamp;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    match /clients/{clientId} {
+      allow get: if isVerified() && isValidId(clientId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(clientId) &&
+        isValidClientRecord(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(clientId) &&
+        isValidClientRecord(incoming()) &&
+        (existing().ownerId == request.auth.uid || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'no_2', 'no_rm', 'kategori_tat', 'nomor_rekom', 'jenis_perawatan', 'tgl_masuk', 'bulan',
+          'asal_kedatangan', 'sumber_biaya', 'nama_klien', 'pj_penjemputan', 'pj_penjemputan_2',
+          'nama_konselor', 'asst_konselor', 'koneksi_pj', 'tgl_pulang', 'lama_hari',
+          'ket_foto_tindakan', 'foto_tindakan', 'nik', 'nama_ibu', 'nama_ayah',
+          'tempat_lahir', 'tgl_lahir', 'umur', 'gol_darah', 'jenis_kelamin',
+          'agama', 'suku', 'status_menikah', 'pendidikan', 'pekerjaan',
+          'kontak_keluarga', 'keluarga_dihubungi', 'no_hp', 'alamat_lengkap',
+          'desa_kelurahan', 'kecamatan', 'kabupaten_kota', 'provinsi',
+          'usia_pertama_zat', 'riwayat_penyakit', 'zat_shabu', 'zat_ekstasi',
+          'zat_ganja', 'zat_heroin', 'zat_kokain', 'zat_lain', 'ket_zat_lain',
+          'riwayat_rawat_inap', 'tempat_rehab_inap', 'riwayat_rawat_jalan',
+          'tempat_rehab_jalan', 'status_pendaftaran', 'riwayat_lama_perawatan',
+          'riwayat_tempat_perawatan', 'keterangan_perawatan', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(clientId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /staff_members/{staffId} {
+      allow get: if isVerified() && isValidId(staffId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(staffId) &&
+        isValidStaffMember(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(staffId) &&
+        isValidStaffMember(incoming()) &&
+        (existing().ownerId == request.auth.uid || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'roles', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(staffId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /workspace_settings/{settingId} {
+      allow get: if isVerified() && isValidId(settingId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(settingId) &&
+        isValidWorkspaceSettings(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(settingId) &&
+        isValidWorkspaceSettings(incoming()) &&
+        (existing().ownerId == request.auth.uid || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'sheetUrl', 'sheetTab', 'webhookUrl', 'driveFolderUrl', 'lastSyncAt', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(settingId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+  }
+}

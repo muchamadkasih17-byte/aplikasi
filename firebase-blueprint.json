@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "ClientRecord": {
+      "title": "ClientRecord",
+      "description": "Rekam medis dan catatan kedatangan klien Yayasan Rehabilitasi Nawasena Arsa Indonesia.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "no_2": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "no_rm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "kategori_tat": {
+          "type": "string",
+          "enum": ["Non TAT", "TAT", "TAT Medis"],
+          "maxLength": 32
+        },
+        "nomor_rekom": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "jenis_perawatan": {
+          "type": "string",
+          "enum": ["Rawat Inap", "Rawat Jalan"],
+          "maxLength": 32
+        },
+        "tgl_masuk": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "bulan": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "asal_kedatangan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sumber_biaya": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "nama_klien": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "pj_penjemputan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pj_penjemputan_2": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "nama_konselor": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "asst_konselor": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "koneksi_pj": {
+          "type": "string",
+          "enum": ["Belum", "Terhubung", "Terkendala"],
+          "maxLength": 32
+        },
+        "tgl_pulang": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "lama_hari": {
+          "type": "number"
+        },
+        "ket_foto_tindakan": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "foto_tindakan": {
+          "type": "array",
+          "maxLength": 20
+        },
+        "nik": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "nama_ibu": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "nama_ayah": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tempat_lahir": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tgl_lahir": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "umur": {
+          "type": "number"
+        },
+        "gol_darah": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "jenis_kelamin": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "agama": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "suku": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status_menikah": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "pendidikan": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "pekerjaan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kontak_keluarga": {
+          "type": "array",
+          "maxLength": 10
+        },
+        "keluarga_dihubungi": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "no_hp": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "alamat_lengkap": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "desa_kelurahan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kecamatan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kabupaten_kota": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "provinsi": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "usia_pertama_zat": {
+          "type": "number"
+        },
+        "riwayat_penyakit": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "zat_shabu": {
+          "type": "boolean"
+        },
+        "zat_ekstasi": {
+          "type": "boolean"
+        },
+        "zat_ganja": {
+          "type": "boolean"
+        },
+        "zat_heroin": {
+          "type": "boolean"
+        },
+        "zat_kokain": {
+          "type": "boolean"
+        },
+        "zat_lain": {
+          "type": "boolean"
+        },
+        "ket_zat_lain": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "riwayat_rawat_inap": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tempat_rehab_inap": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "riwayat_rawat_jalan": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tempat_rehab_jalan": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status_pendaftaran": {
+          "type": "string",
+          "enum": ["BARU", "RAWAT ULANG"],
+          "maxLength": 32
+        },
+        "riwayat_lama_perawatan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "riwayat_tempat_perawatan": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "keterangan_perawatan": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "no_rm",
+        "nama_klien",
+        "kategori_tat",
+        "jenis_perawatan",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Data karyawan tim rehabilitasi (Konselor, PJ Penjemput, Asisten Konselor).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roles": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "roles", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Pengaturan koneksi Google Spreadsheet & Google Drive untuk sinkronisasi.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sheetUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "sheetTab": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "webhookUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "driveFolderUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastSyncAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientRecord" },
+      "description": "Rekam medis dan catatan kedatangan klien."
+    },
+    "/staff_members/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Daftar karyawan dan peran rehabilitasi."
+    },
+    "/workspace_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "Pengaturan integrasi Google Sheet dan Drive per workspace."
+    }
+  }
+}
